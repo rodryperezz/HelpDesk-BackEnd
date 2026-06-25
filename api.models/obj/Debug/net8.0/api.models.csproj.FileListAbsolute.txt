@@ -23,3 +23,16 @@ C:\Users\blauury\source\repos\helpdesk-backend\api.models\obj\Debug\net8.0\api.m
 C:\Users\blauury\source\repos\helpdesk-backend\api.models\obj\Debug\net8.0\refint\api.models.dll
 C:\Users\blauury\source\repos\helpdesk-backend\api.models\obj\Debug\net8.0\api.models.pdb
 C:\Users\blauury\source\repos\helpdesk-backend\api.models\obj\Debug\net8.0\ref\api.models.dll
+C:\Users\Administrator\source\repos\helpdesk-backend\api.models\bin\Debug\net8.0\api.models.deps.json
+C:\Users\Administrator\source\repos\helpdesk-backend\api.models\bin\Debug\net8.0\api.models.dll
+C:\Users\Administrator\source\repos\helpdesk-backend\api.models\bin\Debug\net8.0\api.models.pdb
+C:\Users\Administrator\source\repos\helpdesk-backend\api.models\obj\Debug\net8.0\api.models.csproj.AssemblyReference.cache
+C:\Users\Administrator\source\repos\helpdesk-backend\api.models\obj\Debug\net8.0\api.models.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\Administrator\source\repos\helpdesk-backend\api.models\obj\Debug\net8.0\api.models.AssemblyInfoInputs.cache
+C:\Users\Administrator\source\repos\helpdesk-backend\api.models\obj\Debug\net8.0\api.models.AssemblyInfo.cs
+C:\Users\Administrator\source\repos\helpdesk-backend\api.models\obj\Debug\net8.0\api.models.csproj.CoreCompileInputs.cache
+C:\Users\Administrator\source\repos\helpdesk-backend\api.models\obj\Debug\net8.0\api.models.sourcelink.json
+C:\Users\Administrator\source\repos\helpdesk-backend\api.models\obj\Debug\net8.0\api.models.dll
+C:\Users\Administrator\source\repos\helpdesk-backend\api.models\obj\Debug\net8.0\refint\api.models.dll
+C:\Users\Administrator\source\repos\helpdesk-backend\api.models\obj\Debug\net8.0\api.models.pdb
+C:\Users\Administrator\source\repos\helpdesk-backend\api.models\obj\Debug\net8.0\ref\api.models.dll

@@ -110,12 +110,15 @@ public class TicketService : ITicketRepository
             join creator in _db.Users.AsNoTracking() on ticket.CreatedById equals creator.Id
             join assignedUser in _db.Users.AsNoTracking() on ticket.AssignedToId equals assignedUser.Id into assignedUsers
             from assigned in assignedUsers.DefaultIfEmpty()
+            join area in _db.Areas.AsNoTracking() on ticket.Area equals area.Id into areaList
+            from area in areaList.DefaultIfEmpty()
             where ticket.Id == id && ticket.IsDeleted == 0
             select new
             {
                 Ticket = ticket,
                 Creator = creator,
-                Assigned = assigned
+                Assigned = assigned,
+                AreaName = area != null ? area.Area_Name : null
             }).FirstOrDefaultAsync();
 
         if (ticketData == null) return null;
@@ -143,7 +146,9 @@ public class TicketService : ITicketRepository
             AssignedToFullname = ticketData.Assigned?.Fullname,
             AssignedToEmail = ticketData.Assigned?.Email,
             CreatedAt = ticketData.Ticket.CreatedAt,
-            UpdatedAt = ticketData.Ticket.UpdatedAt
+            UpdatedAt = ticketData.Ticket.UpdatedAt,
+            Area = ticketData.Ticket.Area,
+            AreaName = ticketData.AreaName
         };
     }
 
@@ -222,6 +227,7 @@ public class TicketService : ITicketRepository
         if (dto.Status != null) ticket.Status = dto.Status.Trim().ToLowerInvariant();
         if (dto.Priority != null) ticket.Priority = dto.Priority.Trim().ToLowerInvariant();
         if (dto.AssignedToId.HasValue) ticket.AssignedToId = dto.AssignedToId;
+        if (dto.Area.HasValue) ticket.Area = dto.Area;
         ticket.UpdatedAt = DateTime.UtcNow;
 
         try

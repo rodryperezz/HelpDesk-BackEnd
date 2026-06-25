@@ -51,4 +51,5 @@ public class Ticket
     // Navigation property to the User assigned to the ticket (nullable).
     [ForeignKey(nameof(AssignedToId))]
     public User? AssignedTo { get; set; }
+    public int? Area { get; set; }
 }

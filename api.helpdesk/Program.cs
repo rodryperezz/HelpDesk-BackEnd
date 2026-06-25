@@ -6,6 +6,7 @@ using api.services.Repositories;
 using api.services.v1;
 using DotNetEnv;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
+using Microsoft.AspNetCore.StaticFiles;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.IdentityModel.Tokens;
 using Microsoft.OpenApi.Models;
@@ -51,14 +52,17 @@ builder.Services.AddSwaggerGen(options =>
     });
 });
 
-// CORS — allow all origins for development
+builder.Services.AddSignalR();
+
+// CORS — allow specific origin for Angular dev server with credentials (needed for SignalR WebSockets)
 builder.Services.AddCors(options =>
 {
     options.AddDefaultPolicy(policy =>
     {
-        policy.AllowAnyOrigin()
+        policy.WithOrigins("http://localhost:4200")
               .AllowAnyMethod()
-              .AllowAnyHeader();
+              .AllowAnyHeader()
+              .AllowCredentials();
     });
 });
 
@@ -81,6 +85,21 @@ builder.Services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
             ValidAudience = audience,
             IssuerSigningKey = new SymmetricSecurityKey(Encoding.UTF8.GetBytes(secret))
         };
+
+        // Allow JWT token via query string for SignalR WebSocket connections
+        options.Events = new Microsoft.AspNetCore.Authentication.JwtBearer.JwtBearerEvents
+        {
+            OnMessageReceived = context =>
+            {
+                var accessToken = context.Request.Query["access_token"];
+                var path = context.HttpContext.Request.Path;
+                if (!string.IsNullOrEmpty(accessToken) && path.StartsWithSegments("/hubs/chat"))
+                {
+                    context.Token = accessToken;
+                }
+                return Task.CompletedTask;
+            }
+        };
     });
 
 builder.Services.AddAuthorization();
@@ -100,10 +119,17 @@ builder.Services.AddTransient<EmailHandler>();
 builder.Services.AddScoped<IAuthRepository, AuthService>();
 builder.Services.AddScoped<ITicketRepository, TicketService>();
 builder.Services.AddScoped<IDashboardRepository, DashboardService>();
+builder.Services.AddScoped<IUserRepository, UserService>();
+builder.Services.AddScoped<ITicketMessageRepository, TicketMessageService>();
+
 
 var app = builder.Build();
 
 // ── Middleware Pipeline ──
+
+// Ensure wwwroot/uploads exists for image uploads
+var webRoot = app.Environment.WebRootPath ?? Path.Combine(app.Environment.ContentRootPath, "wwwroot");
+Directory.CreateDirectory(Path.Combine(webRoot, "uploads"));
 
 // Ensure the SQLite database and tables are created on startup
 using (var scope = app.Services.CreateScope())
@@ -123,6 +149,15 @@ app.UseSwaggerUI(c =>
 app.UseCors();
 app.UseAuthentication();
 app.UseAuthorization();
+
+app.UseStaticFiles(new StaticFileOptions
+{
+    FileProvider = new Microsoft.Extensions.FileProviders.PhysicalFileProvider(webRoot),
+    RequestPath = "",
+    ServeUnknownFileTypes = true
+});
+
 app.MapControllers();
+app.MapHub<api.helpdesk.Hubs.ChatHub>("/hubs/chat");
 
 app.Run();

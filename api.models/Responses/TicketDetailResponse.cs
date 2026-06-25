@@ -47,4 +47,6 @@ public class TicketDetailResponse
 
     // Timestamp of the last update (null if never updated).
     public DateTime? UpdatedAt { get; set; }
+    public int? Area { get; set; }
+    public string? AreaName { get; set; }
 }

@@ -18,6 +18,7 @@ public class AppDbContext : DbContext
     public DbSet<Ticket> Tickets => Set<Ticket>();
     public DbSet<TicketFunction> TicketFunctions => Set<TicketFunction>();
     public DbSet<AccessToFuncPerRole> AccessToFuncPerRoles => Set<AccessToFuncPerRole>();
+    public DbSet<TicketMessage> TicketMessages => Set<TicketMessage>();
 
     protected override void OnModelCreating(ModelBuilder builder)
     {
@@ -143,6 +144,27 @@ public class AppDbContext : DbContext
                   .WithMany()
                   .HasForeignKey(a => a.Id_Function)
                   .OnDelete(DeleteBehavior.Cascade);
+        });
+
+        // ── TicketMessage entity configuration ──
+        builder.Entity<TicketMessage>(entity =>
+        {
+            entity.ToTable("Ticket_Messages");
+
+            entity.Property(m => m.Content).IsRequired();
+            entity.Property(m => m.CreatedAt).HasDefaultValueSql("datetime('now')");
+
+            entity.HasOne(m => m.Ticket)
+                  .WithMany()
+                  .HasForeignKey(m => m.TicketId)
+                  .OnDelete(DeleteBehavior.Cascade);
+
+            entity.HasOne(m => m.User)
+                  .WithMany()
+                  .HasForeignKey(m => m.UserId)
+                  .OnDelete(DeleteBehavior.Cascade);
+
+            entity.HasIndex(m => m.TicketId);
         });
     }
 }

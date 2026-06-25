@@ -23,4 +23,6 @@ public class TicketUpdateDTO
 
     // User ID to assign the ticket to (null to unassign).
     public int? AssignedToId { get; set; }
+
+    public int? Area { get; set; }
 }
